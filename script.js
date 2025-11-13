@@ -3,6 +3,7 @@ const xClass = "x";
 const oClass = "o";
 let isXTurn = true;
 let isPcPlaying = false;
+let difficultyMode = 0.3;
 
 // Score tracking
 let scores = {
@@ -65,7 +66,6 @@ function startMode(vsAI) {
 
   if (isPcPlaying) {
     // Show difficulty selection
-    modeSelection.style.display = "none";
     difficulty.style.display = "flex";
     
     // Event listeners for difficulty - each one STARTS the game
@@ -96,12 +96,12 @@ function startMode(vsAI) {
   }
 }
 
-// New helper function
+// helper function for difficulty choice 
 function startGameWithDifficulty() {
   difficulty.style.display = "none";
   gameScreen.style.display = "block";
   oLabel.textContent = "AI";
-
+  modeSelection.style.display ="none"; 
   scores = { x: 0, o: 0, draw: 0 };
   updateScoreboard();
   startGame();
@@ -208,7 +208,7 @@ function gameOver(draw, winner) {
       document.querySelector("[data-alert-txt]").innerHTML = "X Won!";
     } else {
       scores.o++;
-      const winnerName = isPcPlaying ? "Computer" : "O";
+      const winnerName = isPcPlaying ? "AI" : "O";
       document.querySelector(
         "[data-alert-txt]"
       ).innerHTML = `${winnerName} Won!`;
@@ -250,6 +250,7 @@ function getBestMove() {
 }
 
 function minimax(depth, isMaxturn) {
+  if(depth > 3){return 0;} // Reducing the depth it explores, to 3360 positions for every move
   if (isWin(oClass)) {
     return 10 - depth;
   }
@@ -307,23 +308,31 @@ function minimax(depth, isMaxturn) {
 }
 
 function computeMove() {
-  const bestMove = getBestMove();
-  const cell = cellElements[bestMove];
-
-  placeMark(cell, oClass);
+ if (Math.random() < difficultyMode) {
+    const emptyCells = [...cellElements].filter(cell => 
+      !cell.classList.contains(xClass) && !cell.classList.contains(oClass)
+    );
+    const randomCell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+    placeMark(randomCell, oClass);
+  } else {
+    // Smart move
+    const bestMove = getBestMove();
+    const cell = cellElements[bestMove];
+    placeMark(cell, oClass);
+  }
 
   // Check for win
   if (isWin(oClass)) {
     gameOver(false, oClass);
     return;
   }
-
+  
   // Check for draw
   if (isDraw()) {
-    gameOver(true, null);
+    gameOver(true);
     return;
   }
-
+  
   // Switch back to player
   turnSwitch();
   addHover();
