@@ -1,27 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
     <script src="./script.js" defer></script>
     <title>Document</title>
-</head>
-<body>
-     <div class="board" id="board">
-        <div class="cell" data-cell></div>
-        <div class="cell" data-cell></div>
-        <div class="cell" data-cell></div>
-        <div class="cell" data-cell></div>
-        <div class="cell" data-cell></div>
-        <div class="cell" data-cell></div>
-        <div class="cell" data-cell></div>
-        <div class="cell" data-cell></div>
-        <div class="cell" data-cell></div>
-     </div>
-     <div class="alert-txt ">
-        <div data-alert-txt>YAY!</div>
-        <button id="resertbutton">Restart</button>
-     </div>
-</body>
+  </head>
+
+  <body>
+    <!-- Mode Selection Screen -->
+    <div id="mode-selection" class="mode-selection">
+      <h1>Tic Tac Toe</h1>
+      <div class="modeButtons">
+        <button class="modeBtn" id="vsPlayerBtn">Human vs Human</button>
+        <button class="modeBtn" id="vsComputerBtn">Human vs AI</button>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <main class="main" id="main" style="display: none">
+      <!--Score board -->
+      <div class="navcontainer">
+        <nav>
+          <ul>
+            <li class="score-item">
+              <div class="score-label" id="xLabel">Player X</div>
+              <div class="score-value" id="xScore">0</div>
+            </li>
+            <li class="score-item">
+              <div class="score-label">Draws</div>
+              <div class="score-value" id="drawScore">0</div>
+            </li>
+            <li class="score-item">
+              <div class="score-label" id="oLabel">AI</div>
+              <div class="score-value" id="oScore">0</div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <!-- Game board -->
+      <div class="board-container">
+        <div class="board" id="board">
+          <div class="cell c1" data-cell></div>
+          <div class="cell c2" data-cell></div>
+          <div class="cell c3" data-cell></div>
+          <div class="cell c4" data-cell></div>
+          <div class="cell c5" data-cell></div>
+          <div class="cell c6" data-cell></div>
+          <div class="cell c7" data-cell></div>
+          <div class="cell c8" data-cell></div>
+          <div class="cell c9" data-cell></div>
+        </div>
+        <!-- Game Controls -->
+        <div class="game-controls">
+          <button id="resetBtn">New Game</button>
+          <button id="changeModeBtn">Change Mode</button>
+        </div>
+      </div>
+      <!-- Alert/Result Modal -->
+      <div class="alert-txt">
+        <div data-alert-txt></div>
+        <button id="playAgainBtn">Play Again</button>
+      </div>
+    </main>
+  </body>
 </html>
