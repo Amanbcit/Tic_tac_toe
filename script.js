@@ -17,13 +17,16 @@ const cellElements = document.querySelectorAll("[data-cell]");
 const board = document.getElementById("board");
 const gameScreen = document.getElementById("main");
 
-
 // Mode slection elements
 const playAgainBtn = document.getElementById("playAgainBtn");
 const changeModeBtn = document.getElementById("changeModeBtn");
 const modeSelection = document.getElementById("mode-selection");
 const vsPlayerBtn = document.getElementById("vsPlayerBtn");
 const vsComputerBtn = document.getElementById("vsComputerBtn");
+const eMode = document.getElementById("easy");
+const mMode = document.getElementById("medium");
+const hMode = document.getElementById("hard");
+const difficulty = document.querySelector(".difficulty");
 
 // Score-tab elements
 const xScoreElement = document.getElementById("xScore");
@@ -32,44 +35,75 @@ const drawScoreElement = document.getElementById("drawScore");
 const oLabel = document.getElementById("oLabel");
 
 // Event Listeners
-vsPlayerBtn.addEventListener('click', () => startMode(false));
-vsComputerBtn.addEventListener('click', () => startMode(true));
-resetBtn.addEventListener('click', startGame);
-playAgainBtn.addEventListener('click', startGame);
-changeModeBtn.addEventListener('click', changeMode);
+vsPlayerBtn.addEventListener("click", () => startMode(false));
+vsComputerBtn.addEventListener("click", () => startMode(true));
+resetBtn.addEventListener("click", startGame);
+playAgainBtn.addEventListener("click", startGame);
+changeModeBtn.addEventListener("click", changeMode);
 
 // All possible winning index combinations
 const winCombos = [
   // Rows
-  [0, 1, 2],
-  [3, 4, 5],
-  [6, 7, 8],
+  [0, 1, 2, 3],
+  [4, 5, 6, 7],
+  [8, 9, 10, 11],
+  [12, 13, 14, 15],
 
   // Columns
-  [0, 3, 6],
-  [1, 4, 7],
-  [2, 5, 8],
+  [0, 4, 8, 12],
+  [1, 5, 9, 13],
+  [2, 6, 10, 14],
+  [3, 7, 11, 15],
 
   // Diagonals
-  [0, 4, 8],
-  [2, 4, 6],
+  [0, 5, 10, 15],
+  [3, 6, 9, 12],
 ];
 
-function startMode(vsAI){
+function startMode(vsAI) {
   isPcPlaying = vsAI;
-  modeSelection.style.display = 'none';
-  gameScreen.style.display = 'block';
 
-  oLabel.textContent = isPcPlaying ? "AI" : "Player O";
+  if (isPcPlaying) {
+    // Show difficulty selection
+    modeSelection.style.display = "none";
+    difficulty.style.display = "flex";
+    
+    // Event listeners for difficulty - each one STARTS the game
+    eMode.addEventListener("click", () => {
+      difficultyMode = 0.6; // Easy
+      startGameWithDifficulty();
+    });
 
-  // Score reset
-  scores = {
-    x: 0,
-    o: 0,
-    draw: 0,
-  }; 
+    mMode.addEventListener("click", () => {
+      difficultyMode = 0.4; // Medium
+      startGameWithDifficulty();
+    });
+
+    hMode.addEventListener("click", () => {
+      difficultyMode = 0.3; // Hard (or 0 for unbeatable)
+      startGameWithDifficulty();
+    });
+    
+  } else {
+    // Player vs Player - start immediately
+    modeSelection.style.display = "none";
+    gameScreen.style.display = "block";
+    oLabel.textContent = "Player O";
+
+    scores = { x: 0, o: 0, draw: 0 };
+    updateScoreboard();
+    startGame();
+  }
+}
+
+// New helper function
+function startGameWithDifficulty() {
+  difficulty.style.display = "none";
+  gameScreen.style.display = "block";
+  oLabel.textContent = "AI";
+
+  scores = { x: 0, o: 0, draw: 0 };
   updateScoreboard();
-
   startGame();
 }
 
@@ -150,8 +184,8 @@ function isDraw() {
   );
 }
 
-// Updates the scoreboard 
-function updateScoreboard(){
+// Updates the scoreboard
+function updateScoreboard() {
   xScoreElement.textContent = scores.x;
   oScoreElement.textContent = scores.o;
   drawScoreElement.textContent = scores.draw;
@@ -159,27 +193,29 @@ function updateScoreboard(){
 
 // Change game mode
 function changeMode() {
-  gameScreen.style.display = 'none';
-  modeSelection.style.display = 'flex';
+  gameScreen.style.display = "none";
+  modeSelection.style.display = "flex";
 }
 
 // GameOver
-function gameOver(draw, winner){
-  if(draw){
+function gameOver(draw, winner) {
+  if (draw) {
     scores.draw++;
     document.querySelector("[data-alert-txt]").innerHTML = "It's a Draw!";
   } else {
-    if(winner === xClass){
+    if (winner === xClass) {
       scores.x++;
       document.querySelector("[data-alert-txt]").innerHTML = "X Won!";
     } else {
       scores.o++;
       const winnerName = isPcPlaying ? "Computer" : "O";
-      document.querySelector("[data-alert-txt]").innerHTML = `${winnerName} Won!`;
+      document.querySelector(
+        "[data-alert-txt]"
+      ).innerHTML = `${winnerName} Won!`;
     }
   }
   updateScoreboard();
-  document.querySelector('.alert-txt').classList.add('show');
+  document.querySelector(".alert-txt").classList.add("show");
 }
 
 /*********** MiniMax Algorithm to find out the best optimal move **********/
@@ -270,24 +306,24 @@ function minimax(depth, isMaxturn) {
   }
 }
 
-function computeMove(){
+function computeMove() {
   const bestMove = getBestMove();
   const cell = cellElements[bestMove];
-  
+
   placeMark(cell, oClass);
 
   // Check for win
-  if (isWin(oClass)){
+  if (isWin(oClass)) {
     gameOver(false, oClass);
     return;
   }
-  
+
   // Check for draw
-  if (isDraw()){
+  if (isDraw()) {
     gameOver(true, null);
     return;
   }
-  
+
   // Switch back to player
   turnSwitch();
   addHover();

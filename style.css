@@ -86,7 +86,7 @@ nav ul li {
 /*---------------------------- Board & Cell section----------------------- */
 
 .board-container {
-  height: 35rem;
+  height: 40rem;
   width: 35rem;
   max-width: 95vw;
   max-height: 95vh;
@@ -116,7 +116,7 @@ nav ul li {
   align-content: center;
   align-items: center;
   justify-items: center;
-  grid-template-columns: repeat(3, auto);
+  grid-template-columns: repeat(4, auto);
   gap: 10px;
   position: relative;
 }
@@ -357,6 +357,41 @@ nav ul li {
 
 .game-controls button:active {
   transform: translateY(0);
+}
+
+.difficulty{
+  display: none;
+  gap: 1rem;
+  width: 80%;
+  margin-top: 1rem;
+}
+
+.easy{
+background-color: green;
+}
+.medium{
+  background-color: yellow;
+}
+.hard{
+  background-color: red;
+}
+.difficulty button {
+  flex: 1;
+  padding: 1rem;
+  font-size: 1rem;
+  color: rgb(20, 18, 18);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 1rem;
+}
+
+
+.difficulty button:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
 }
 
 /* Responsive design */
